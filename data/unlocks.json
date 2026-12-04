@@ -1,0 +1,17 @@
+[
+  { "id": "hair_wavy", "category": "hairStyle", "label": "Wavy", "unlockedBy": "ach-week-of-notes" },
+  { "id": "hair_bun", "category": "hairStyle", "label": "Top Bun", "unlockedBy": "ach-colorful-week" },
+  { "id": "outfit_sweater", "category": "outfit", "label": "Knit Sweater", "unlockedBy": "ach-rested" },
+  { "id": "outfit_track", "category": "outfit", "label": "Track Jacket", "unlockedBy": "ach-tried-new" },
+  { "id": "outfit_vest", "category": "outfit", "label": "Quilted Vest", "unlockedBy": "ach-strong-week" },
+  { "id": "outfit_cardigan", "category": "outfit", "label": "Soft Cardigan", "unlockedBy": "ach-lighter-week" },
+  { "id": "acc_beanie", "category": "accessory", "label": "Beanie", "unlockedBy": "ach-first-note" },
+  { "id": "acc_round_glasses", "category": "accessory", "label": "Round Glasses", "unlockedBy": "ach-curious" },
+  { "id": "acc_flower", "category": "accessory", "label": "Sprout Pin", "unlockedBy": "ach-pause-breathe" },
+  { "id": "scene_meadow", "category": "scene", "label": "Meadow Sky", "unlockedBy": "ach-made-it-yours" },
+  { "id": "scene_sunrise", "category": "scene", "label": "Soft Sunrise", "unlockedBy": "ach-step-by-step" },
+  { "id": "scene_twilight", "category": "scene", "label": "Calm Twilight", "unlockedBy": "ach-month-of-notes" },
+  { "id": "scene_starlight", "category": "scene", "label": "Starlight", "unlockedBy": "ach-choosing-less" },
+  { "id": "effect_sparkle", "category": "effect", "label": "Soft Sparkle", "unlockedBy": "ach-came-back" },
+  { "id": "anim_twirl", "category": "animation", "label": "Calm Twirl", "unlockedBy": "ach-moved-your-way" }
+]

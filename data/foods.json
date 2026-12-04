@@ -1,0 +1,59 @@
+{
+  "_note": "Seed list, to be expanded by the owner. No calories or nutrient numbers.",
+  "groups": {
+    "cereals_millets": [
+      "rice", "roti", "chapati", "wheat", "ragi", "jowar", "bajra", "oats", "poha", "upma", "idli", "dosa", "bread", "millets", "khichdi"
+    ],
+    "pulses": [
+      "dal", "lentil", "rajma", "chana", "chole", "moong", "masoor", "toor", "urad", "sprouts", "sambar", "chickpea", "beans", "tofu", "soya"
+    ],
+    "vegetables": [
+      "sabzi", "spinach", "palak", "broccoli", "carrot", "tomato", "onion", "bhindi", "okra", "gourd", "lauki", "aloo", "peas", "beans", "salad", "cucumber", "cabbage", "cauliflower", "gobi", "brinjal", "vegetable", "vegetables", "greens"
+    ],
+    "fruits": [
+      "apple", "banana", "mango", "orange", "papaya", "guava", "berries", "grapes", "watermelon", "pomegranate", "fruit", "fruits", "pear"
+    ],
+    "milk_curd": [
+      "milk", "curd", "dahi", "yogurt", "paneer", "buttermilk", "chaas", "lassi", "cheese"
+    ],
+    "eggs_fish_meat": [
+      "egg", "eggs", "omelette", "fish", "chicken", "mutton", "prawn", "meat", "turkey"
+    ],
+    "nuts_seeds": [
+      "almond", "almonds", "walnut", "peanuts", "peanut", "cashew", "flax", "chia", "seeds", "nuts"
+    ],
+    "oils_fats": [
+      "ghee", "butter", "olive oil", "mustard oil", "coconut oil", "oil"
+    ]
+  },
+  "hfss_upf": [
+    "samosa",
+    "kachori",
+    "puri",
+    "paratha",
+    "french fries",
+    "fries",
+    "biscuits",
+    "biscuit",
+    "cookies",
+    "cookie",
+    "cakes",
+    "cake",
+    "chips",
+    "namkeen",
+    "pickle",
+    "sauces",
+    "sauce",
+    "carbonated drinks",
+    "soda",
+    "cola",
+    "coke",
+    "cold drink",
+    "maggi",
+    "vada pav",
+    "jalebi",
+    "burger",
+    "pizza",
+    "packaged juice"
+  ]
+}

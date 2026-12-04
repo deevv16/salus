@@ -1,0 +1,191 @@
+[
+  {
+    "id": "SLP-01",
+    "domain": "sleep",
+    "appliesTo": "adults 18-60",
+    "reference": { "minHours": 7 },
+    "sourceUrl": "https://www.cdc.gov/sleep/about/index.html",
+    "verified": false,
+    "note": "Adults 18-60 generally do well with 7 or more hours of sleep per night."
+  },
+  {
+    "id": "SLP-02",
+    "domain": "sleep",
+    "appliesTo": "adults 61-64",
+    "reference": { "minHours": 7, "maxHours": 9 },
+    "sourceUrl": "https://www.cdc.gov/sleep/about/index.html",
+    "verified": false,
+    "note": "Adults 61-64 generally do well with 7-9 hours of sleep per night."
+  },
+  {
+    "id": "SLP-03",
+    "domain": "sleep",
+    "appliesTo": "adults 65+",
+    "reference": { "minHours": 7, "maxHours": 8 },
+    "sourceUrl": "https://www.cdc.gov/sleep/about/index.html",
+    "verified": false,
+    "note": "Adults 65+ generally do well with 7-8 hours of sleep per night."
+  },
+  {
+    "id": "SLP-04",
+    "domain": "sleep",
+    "appliesTo": "teens 13-17",
+    "reference": { "minHours": 8, "maxHours": 10 },
+    "sourceUrl": "https://www.cdc.gov/sleep/about/index.html",
+    "verified": false,
+    "note": "Teens 13-17 generally need 8-10 hours of sleep per night."
+  },
+  {
+    "id": "SLP-05",
+    "domain": "sleep",
+    "appliesTo": "all",
+    "reference": { "oversleepThreshold": 9, "treatOverAsNeutral": true },
+    "sourceUrl": "https://www.cdc.gov/sleep/about/index.html",
+    "verified": false,
+    "note": "No 'slept too long' message; over 9 hours stays neutral."
+  },
+  {
+    "id": "ACT-01",
+    "domain": "activity",
+    "appliesTo": "adults 18-64",
+    "reference": { "weeklyModerateMin": 150, "weeklyModerateMax": 300, "weeklyVigorousMin": 75, "weeklyVigorousMax": 150 },
+    "sourceUrl": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    "verified": false,
+    "note": "Adults 18-64: 150-300 min moderate OR 75-150 min vigorous OR an equivalent mix per week."
+  },
+  {
+    "id": "ACT-02",
+    "domain": "activity",
+    "appliesTo": "all",
+    "reference": { "vigorousMultiplier": 2 },
+    "sourceUrl": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    "verified": false,
+    "note": "1 vigorous minute counts as 2 moderate-equivalent minutes (derived)."
+  },
+  {
+    "id": "ACT-03",
+    "domain": "activity",
+    "appliesTo": "adults 18-64",
+    "reference": { "strengthDaysPerWeek": 2 },
+    "sourceUrl": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    "verified": false,
+    "note": "Muscle-strengthening activities on 2 or more days a week for adults."
+  },
+  {
+    "id": "ACT-04",
+    "domain": "activity",
+    "appliesTo": "adults 65+",
+    "reference": { "weeklyModerateMin": 150, "balanceStrengthDays": 3 },
+    "sourceUrl": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    "verified": false,
+    "note": "Adults 65+: 150 min moderate activity plus balance and strength on 3+ days/week."
+  },
+  {
+    "id": "ACT-05",
+    "domain": "activity",
+    "appliesTo": "teens 13-17",
+    "reference": { "dailyMvpaMinutes": 60, "strengthDaysPerWeek": 3 },
+    "sourceUrl": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    "verified": false,
+    "note": "Teens 13-17: average 60 min/day moderate-to-vigorous activity and strengthening 3+ days/week."
+  },
+  {
+    "id": "ACT-06",
+    "domain": "activity",
+    "appliesTo": "all",
+    "reference": { "minBoutMinutes": 0 },
+    "sourceUrl": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    "verified": false,
+    "note": "Any minutes count; there is no minimum bout length."
+  },
+  {
+    "id": "ACT-07",
+    "domain": "activity",
+    "appliesTo": "all",
+    "reference": { "gradualIncrease": true },
+    "sourceUrl": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    "verified": false,
+    "note": "Gradual increases in frequency, intensity, or duration help the body adapt safely."
+  },
+  {
+    "id": "SLP-07",
+    "domain": "sleep",
+    "appliesTo": "all",
+    "reference": { "gentleConsistency": true },
+    "sourceUrl": "https://www.cdc.gov/sleep/about/index.html",
+    "verified": false,
+    "note": "Gentle, consistent wind-down routines support steadier sleep without pressure."
+  },
+  {
+    "id": "STP-01",
+    "domain": "steps",
+    "appliesTo": "adults 18+",
+    "reference": { "referenceStepsPerDay": 7000 },
+    "sourceUrl": "https://www.thelancet.com/journals/lanpub/home",
+    "verified": false,
+    "note": "Reference ~7,000 steps/day for adults (observational associations only, Lancet Public Health 2025). Compare against user's own baseline."
+  },
+  {
+    "id": "HYD-01",
+    "domain": "hydration",
+    "appliesTo": "all",
+    "reference": { "fixedTarget": null },
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/drinking-water",
+    "verified": false,
+    "note": "No fixed water target; show the user's own pattern only."
+  },
+  {
+    "id": "NUT-01",
+    "domain": "nutrition",
+    "appliesTo": "all",
+    "reference": { "foodGroupsOnly": true, "noCalories": true },
+    "sourceUrl": "https://www.nin.res.in/dietaryguidelines/index.html",
+    "verified": false,
+    "note": "ICMR-NIN food-group pattern reflection without calorie or nutrient counting."
+  },
+  {
+    "id": "ALC-03",
+    "domain": "alcohol",
+    "appliesTo": "adults 18+",
+    "reference": { "gramsPerStandardDrink": 10, "ethanolDensity": 0.789, "heavyDailyThreshold": 4 },
+    "sourceUrl": "https://www.fssai.gov.in/",
+    "verified": false,
+    "note": "Standard drink = 10 g pure alcohol (India/FSSAI): volume_ml * ABV% * 0.789 / 10. Never use 'safe amount' wording."
+  },
+  {
+    "id": "TOB-01",
+    "domain": "tobacco",
+    "appliesTo": "adults 18+",
+    "reference": {
+      "timeline": [
+        { "time": "20 min", "effect": "Heart rate and blood pressure begin to drop." },
+        { "time": "12 hours", "effect": "Blood carbon monoxide levels return to normal." },
+        { "time": "2-12 weeks", "effect": "Circulation and lung function improve." },
+        { "time": "1-9 months", "effect": "Coughing and shortness of breath decrease." },
+        { "time": "10 years", "effect": "Lung cancer risk falls to about half that of a smoker." },
+        { "time": "15 years", "effect": "Coronary heart disease risk drops to that of a non-smoker." }
+      ]
+    },
+    "sourceUrl": "https://www.who.int/news-room/q-a-detail/health-benefits-of-smoking-cessation",
+    "verified": false,
+    "note": "General quit timeline from WHO. Reward reduction; never remove rewards after a slip."
+  },
+  {
+    "id": "SAFE-01",
+    "domain": "safety",
+    "appliesTo": "safeMode",
+    "reference": { "doctorFirst": true },
+    "sourceUrl": "https://www.who.int/teams/integrated-health-services",
+    "verified": false,
+    "note": "Safe Mode: doctor-first guidance, no intensity goals, no fasting tips, no weight/diet goals."
+  },
+  {
+    "id": "TEEN-01",
+    "domain": "teen",
+    "appliesTo": "teens 13-17",
+    "reference": { "noWeightFraming": true, "noAlcoholTobacco": true },
+    "sourceUrl": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+    "verified": false,
+    "note": "Teen Mode (13-17): focus on energy, mood, and enjoyment; no calories, weight, BMI, alcohol, or tobacco."
+  }
+]

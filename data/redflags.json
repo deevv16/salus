@@ -1,0 +1,71 @@
+{
+  "emergency": {
+    "actionText": "This could be serious. Please get medical help now. In India call 112.",
+    "groups": {
+      "heart": [
+        "chest pain",
+        "chest pressure",
+        "chest tightness",
+        "chest feels tight",
+        "tightness in chest",
+        "shortness of breath with sweating",
+        "short of breath and sweating",
+        "sweating and nausea",
+        "chest and lightheaded"
+      ],
+      "stroke": [
+        "face drooping",
+        "arm weakness",
+        "trouble speaking",
+        "slurred speech",
+        "sudden vision loss",
+        "sudden severe headache",
+        "sudden numbness",
+        "loss of balance"
+      ],
+      "fainting": [
+        "fainted",
+        "fainting",
+        "passed out",
+        "unconscious",
+        "blacked out"
+      ],
+      "alcohol_withdrawal": [
+        "shaky",
+        "shaking",
+        "visible shaking",
+        "tremors",
+        "hallucinating",
+        "confusion after drinking",
+        "confused and shaking"
+      ],
+      "pregnancy": [
+        "vaginal bleeding",
+        "bleeding while pregnant",
+        "fluid leaking",
+        "water broke",
+        "painful contractions",
+        "calf swelling"
+      ]
+    }
+  },
+  "support": {
+    "actionText": "You do not have to carry this alone. Free, confidential 24x7 support is available via Tele-MANAS: call 14416 or 1-800-891-4416.",
+    "helplines": [
+      { "name": "Tele-MANAS (India, 24x7, free)", "numbers": ["14416", "1-800-891-4416"] }
+    ],
+    "phrases": [
+      "hurt myself",
+      "harm myself",
+      "self harm",
+      "self-harm",
+      "kill myself",
+      "end my life",
+      "want to die",
+      "suicidal",
+      "hopeless",
+      "cannot go on",
+      "can't go on"
+    ]
+  }
+}

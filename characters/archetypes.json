@@ -1,0 +1,130 @@
+[
+  {
+    "id": "suit",
+    "name": "The Suit",
+    "personality": "Sharp jacket, calm confidence.",
+    "layers": {
+      "body": "standard",
+      "skinTone": "warm",
+      "hairBack": "parted",
+      "hairFront": "parted",
+      "hairColor": "charcoal",
+      "eyesFace": "calm",
+      "outfit": "suit",
+      "accessory": "none"
+    },
+    "palette": "calm_green"
+  },
+  {
+    "id": "athlete",
+    "name": "The Athlete",
+    "personality": "Steady energy and always ready to move.",
+    "layers": {
+      "body": "standard",
+      "skinTone": "tan",
+      "hairBack": "spiky",
+      "hairFront": "spiky",
+      "hairColor": "espresso",
+      "eyesFace": "calm",
+      "outfit": "sport",
+      "accessory": "headband"
+    },
+    "palette": "calm_green"
+  },
+  {
+    "id": "student",
+    "name": "The Student",
+    "personality": "Curious mind, cozy hoodie, unhurried pace.",
+    "layers": {
+      "body": "standard",
+      "skinTone": "fair",
+      "hairBack": "bob",
+      "hairFront": "bob",
+      "hairColor": "amber",
+      "eyesFace": "calm",
+      "outfit": "hoodie",
+      "accessory": "glasses"
+    },
+    "palette": "sage_slate"
+  },
+  {
+    "id": "night_owl",
+    "name": "The Night Owl",
+    "personality": "Quiet thinker who does best with gentle rest.",
+    "layers": {
+      "body": "standard",
+      "skinTone": "olive",
+      "hairBack": "curly",
+      "hairFront": "curly",
+      "hairColor": "charcoal",
+      "eyesFace": "calm",
+      "outfit": "hoodie",
+      "accessory": "scarf"
+    },
+    "palette": "evening_indigo"
+  },
+  {
+    "id": "creator",
+    "name": "The Creator",
+    "personality": "Observant, creative, and grounded in small rituals.",
+    "layers": {
+      "body": "standard",
+      "skinTone": "golden",
+      "hairBack": "ponytail",
+      "hairFront": "parted",
+      "hairColor": "auburn",
+      "eyesFace": "calm",
+      "outfit": "apron",
+      "accessory": "glasses"
+    },
+    "palette": "warm_earth"
+  },
+  {
+    "id": "traveler",
+    "name": "The Traveler",
+    "personality": "Long coat, cap, and a calm sense of direction.",
+    "layers": {
+      "body": "standard",
+      "skinTone": "chestnut",
+      "hairBack": "short",
+      "hairFront": "short",
+      "hairColor": "espresso",
+      "eyesFace": "calm",
+      "outfit": "coat",
+      "accessory": "cap"
+    },
+    "palette": "warm_earth"
+  },
+  {
+    "id": "gardener",
+    "name": "The Gardener",
+    "personality": "Patient, sun-warmed, and happy with slow growth.",
+    "layers": {
+      "body": "standard",
+      "skinTone": "porcelain",
+      "hairBack": "bob",
+      "hairFront": "bob",
+      "hairColor": "forest",
+      "eyesFace": "calm",
+      "outfit": "tee",
+      "accessory": "none"
+    },
+    "palette": "calm_green"
+  },
+  {
+    "id": "hustler",
+    "name": "The Hustler",
+    "personality": "Focused, sharp shades, learning to pace the day.",
+    "layers": {
+      "body": "standard",
+      "skinTone": "deep",
+      "hairBack": "spiky",
+      "hairFront": "spiky",
+      "hairColor": "charcoal",
+      "eyesFace": "calm",
+      "outfit": "suit",
+      "accessory": "sunglasses"
+    },
+    "palette": "sage_slate"
+  }
+]

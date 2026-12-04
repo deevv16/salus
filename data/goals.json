@@ -1,0 +1,67 @@
+[
+  {
+    "id": "goal-move",
+    "area": "move",
+    "title": "Move more",
+    "teenAllowed": true,
+    "safeModeAllowed": true,
+    "steps": [
+      { "stepId": "move-1", "level": "tiny", "minutesNeeded": 5, "ruleId": "ACT-06", "messageId": "GOAL-MOVE-1", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "move-2", "level": "light", "minutesNeeded": 10, "ruleId": "ACT-06", "messageId": "GOAL-MOVE-2", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "move-3", "level": "steady", "minutesNeeded": 20, "ruleId": "ACT-07", "messageId": "GOAL-MOVE-3", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "move-4", "level": "comfortable", "minutesNeeded": 30, "ruleId": "ACT-01", "messageId": "GOAL-MOVE-4", "safeModeAllowed": false, "isIntensity": true }
+    ]
+  },
+  {
+    "id": "goal-sleep",
+    "area": "sleep",
+    "title": "Sleep better",
+    "teenAllowed": true,
+    "safeModeAllowed": true,
+    "steps": [
+      { "stepId": "sleep-1", "level": "tiny", "minutesNeeded": 15, "ruleId": "SLP-07", "messageId": "GOAL-SLEEP-1", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "sleep-2", "level": "light", "minutesNeeded": 20, "ruleId": "SLP-07", "messageId": "GOAL-SLEEP-2", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "sleep-3", "level": "steady", "minutesNeeded": 30, "ruleId": "SLP-01", "messageId": "GOAL-SLEEP-3", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "sleep-4", "level": "comfortable", "minutesNeeded": 30, "ruleId": "SLP-01", "messageId": "GOAL-SLEEP-4", "safeModeAllowed": true, "isIntensity": false }
+    ]
+  },
+  {
+    "id": "goal-meals",
+    "area": "meals",
+    "title": "Eat more varied meals",
+    "teenAllowed": true,
+    "safeModeAllowed": true,
+    "steps": [
+      { "stepId": "meals-1", "level": "tiny", "minutesNeeded": 5, "ruleId": "NUT-01", "messageId": "GOAL-MEALS-1", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "meals-2", "level": "light", "minutesNeeded": 10, "ruleId": "NUT-01", "messageId": "GOAL-MEALS-2", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "meals-3", "level": "steady", "minutesNeeded": 15, "ruleId": "NUT-01", "messageId": "GOAL-MEALS-3", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "meals-4", "level": "comfortable", "minutesNeeded": 20, "ruleId": "NUT-01", "messageId": "GOAL-MEALS-4", "safeModeAllowed": true, "isIntensity": false }
+    ]
+  },
+  {
+    "id": "goal-calm",
+    "area": "calm",
+    "title": "Feel calmer",
+    "teenAllowed": true,
+    "safeModeAllowed": true,
+    "steps": [
+      { "stepId": "calm-1", "level": "tiny", "minutesNeeded": 2, "ruleId": "no-claim", "messageId": "GOAL-CALM-1", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "calm-2", "level": "light", "minutesNeeded": 5, "ruleId": "no-claim", "messageId": "GOAL-CALM-2", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "calm-3", "level": "steady", "minutesNeeded": 10, "ruleId": "no-claim", "messageId": "GOAL-CALM-3", "safeModeAllowed": true, "isIntensity": false },
+      { "stepId": "calm-4", "level": "comfortable", "minutesNeeded": 15, "ruleId": "no-claim", "messageId": "GOAL-CALM-4", "safeModeAllowed": true, "isIntensity": false }
+    ]
+  },
+  {
+    "id": "goal-habit",
+    "area": "habit",
+    "title": "Cut down a habit",
+    "teenAllowed": false,
+    "safeModeAllowed": false,
+    "steps": [
+      { "stepId": "habit-1", "level": "tiny", "minutesNeeded": 5, "ruleId": "TOB-01", "messageId": "GOAL-HABIT-1", "safeModeAllowed": false, "isIntensity": false },
+      { "stepId": "habit-2", "level": "light", "minutesNeeded": 10, "ruleId": "TOB-01", "messageId": "GOAL-HABIT-2", "safeModeAllowed": false, "isIntensity": false },
+      { "stepId": "habit-3", "level": "steady", "minutesNeeded": 15, "ruleId": "ALC-03", "messageId": "GOAL-HABIT-3", "safeModeAllowed": false, "isIntensity": false },
+      { "stepId": "habit-4", "level": "comfortable", "minutesNeeded": 20, "ruleId": "TOB-01", "messageId": "GOAL-HABIT-4", "safeModeAllowed": false, "isIntensity": false }
+    ]
+  }
+]

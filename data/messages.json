@@ -1,0 +1,311 @@
+{
+  "greetings": [
+    "Nice to meet you again.",
+    "Good to see you here today.",
+    "Welcome back to your quiet space.",
+    "Take a calm breath—no rush today.",
+    "Glad you stopped by.",
+    "Hello again. How is your day unfolding?",
+    "Here whenever you feel like checking in.",
+    "One small check-in at a time.",
+    "Your quiet mirror is ready.",
+    "Hope today is treating you gently.",
+    "Welcome back. No pressure, just noticing.",
+    "Good to have you here.",
+    "A fresh moment to check in.",
+    "Take your time today.",
+    "Hello! Ready whenever you are.",
+    "Checking in gently with yourself.",
+    "Nice to see you.",
+    "Every calm step counts.",
+    "Welcome back—no rush, just take today as it is.",
+    "Here with you today."
+  ],
+  "neutral": {
+    "id": "MSG-NEUTRAL",
+    "ruleId": "HYD-01",
+    "text": "Nothing logged for this stretch yet—missing days stay quiet and neutral."
+  },
+  "insights": [
+    {
+      "id": "MSG-SLP-LOW",
+      "ruleId": "SLP-01",
+      "domain": "sleep",
+      "text": "Your recent sleep has been below 7 hours, which often leaves energy feeling lower."
+    },
+    {
+      "id": "MSG-SLP-OK",
+      "ruleId": "SLP-01",
+      "domain": "sleep",
+      "text": "Your sleep has been reaching 7+ hours recently, helping your energy stay steadier."
+    },
+    {
+      "id": "MSG-SLP-TEEN-LOW",
+      "ruleId": "SLP-04",
+      "domain": "sleep",
+      "text": "Teens generally do best with 8 to 10 hours of sleep; recent nights have been shorter."
+    },
+    {
+      "id": "MSG-SLP-TEEN-OK",
+      "ruleId": "SLP-04",
+      "domain": "sleep",
+      "text": "Your recent sleep is right in the 8 to 10 hour teen range—great for energy and mood."
+    },
+    {
+      "id": "MSG-SLP-OLDER-OK",
+      "ruleId": "SLP-03",
+      "domain": "sleep",
+      "text": "Your sleep is sitting comfortably in the 7 to 8 hour range."
+    },
+    {
+      "id": "MSG-ACT-ON",
+      "ruleId": "ACT-01",
+      "domain": "activity",
+      "text": "Your movement this week is in the On target band (150+ moderate-equivalent minutes)."
+    },
+    {
+      "id": "MSG-ACT-BUILD",
+      "ruleId": "ACT-01",
+      "domain": "activity",
+      "text": "Your movement this week is in the Building band—every short walk or session adds up."
+    },
+    {
+      "id": "MSG-ACT-WARM",
+      "ruleId": "ACT-06",
+      "domain": "activity",
+      "text": "You are warming up with movement this week, and any minutes count."
+    },
+    {
+      "id": "MSG-ACT-TEEN",
+      "ruleId": "ACT-05",
+      "domain": "activity",
+      "text": "Daily active play and movement around 60 minutes supports teen energy and mood."
+    },
+    {
+      "id": "MSG-STP-UP",
+      "ruleId": "STP-01",
+      "domain": "steps",
+      "text": "Your step count is above your recent baseline—every extra bit of walking helps."
+    },
+    {
+      "id": "MSG-NUT-BAL",
+      "ruleId": "NUT-01",
+      "domain": "nutrition",
+      "text": "Your recent meals included both plant foods and protein sources."
+    },
+    {
+      "id": "MSG-HYD-PAT",
+      "ruleId": "HYD-01",
+      "domain": "hydration",
+      "text": "Your water pattern is being tracked gently against your own recent days."
+    },
+    {
+      "id": "MSG-BAR-KNOW-YOU",
+      "ruleId": "HYD-01",
+      "domain": "progress",
+      "text": "Salus is still getting to know you. Log 3 days to see your BODY and MIND bars."
+    },
+    {
+      "id": "MSG-SLP-RESTING",
+      "ruleId": "SLP-07",
+      "domain": "sleep",
+      "text": "Sleep is in a resting phase right now—a calm wind-down tonight can help it rebuild."
+    },
+    {
+      "id": "MSG-SLP-RISING",
+      "ruleId": "SLP-01",
+      "domain": "sleep",
+      "text": "Sleep improved this week, giving your body steadier recovery."
+    },
+    {
+      "id": "MSG-ACT-RISING",
+      "ruleId": "ACT-07",
+      "domain": "activity",
+      "text": "Movement is building gradually this week—every minute counts."
+    },
+    {
+      "id": "MSG-ACT-RESTING",
+      "ruleId": "ACT-06",
+      "domain": "activity",
+      "text": "Movement has been resting lately, and even a few minutes today counts."
+    },
+    {
+      "id": "MSG-TREND-NEED-MORE",
+      "ruleId": "ACT-07",
+      "domain": "trend",
+      "text": "Log a few more days and Salus can show your trend."
+    },
+    {
+      "id": "MSG-TREND-STEADY",
+      "ruleId": "ACT-07",
+      "domain": "trend",
+      "text": "If this pattern continues, your energy and mood may stay steady."
+    },
+    {
+      "id": "MSG-TREND-RISING",
+      "ruleId": "ACT-01",
+      "domain": "trend",
+      "text": "If this pattern continues, your body and mind reserves may keep building gently."
+    },
+    {
+      "id": "MSG-TREND-RESTING",
+      "ruleId": "SLP-07",
+      "domain": "trend",
+      "text": "If sleep stays light, your energy may feel quieter—a gentler evening routine can help."
+    },
+    {
+      "id": "MSG-HABIT-REDUCED",
+      "ruleId": "TOB-01",
+      "domain": "tobacco",
+      "text": "You cut down compared to last week—circulation and lung function improve within 2 to 12 weeks."
+    }
+  ],
+  "tips": [
+    {
+      "id": "TIP-ACT-LUNCH",
+      "ruleId": "ACT-06",
+      "domain": "activity",
+      "text": "A 10-minute walk after lunch counts."
+    },
+    {
+      "id": "TIP-ACT-07",
+      "ruleId": "ACT-07",
+      "domain": "activity",
+      "text": "Add just 5 easy minutes to a walk you already enjoy—gradual steps stick best."
+    },
+    {
+      "id": "TIP-SLP-07",
+      "ruleId": "SLP-07",
+      "domain": "sleep",
+      "text": "Keep your bedroom dim and quiet 20 minutes before bed for a gentler wind-down."
+    },
+    {
+      "id": "TIP-SLP-01",
+      "ruleId": "SLP-01",
+      "domain": "sleep",
+      "text": "Try winding down 20 minutes earlier tonight without bright screens."
+    },
+    {
+      "id": "TIP-SLP-TEEN",
+      "ruleId": "SLP-04",
+      "domain": "sleep",
+      "text": "Aiming for an earlier lights-out can help you get closer to 8-10 hours tonight."
+    },
+    {
+      "id": "TIP-ACT-06",
+      "ruleId": "ACT-06",
+      "domain": "activity",
+      "text": "Even a 10-minute walk counts—every minute adds to your week."
+    },
+    {
+      "id": "TIP-ACT-03",
+      "ruleId": "ACT-03",
+      "domain": "activity",
+      "text": "Adding two short bodyweight or strength sessions this week supports muscle health."
+    },
+    {
+      "id": "TIP-ACT-04",
+      "ruleId": "ACT-04",
+      "domain": "activity",
+      "text": "A gentle walk plus simple balance movements a few days a week can feel great."
+    },
+    {
+      "id": "TIP-NUT-01",
+      "ruleId": "NUT-01",
+      "domain": "nutrition",
+      "text": "Pairing a vegetable or fruit with a protein like dal, curd, or eggs makes a balanced meal."
+    },
+    {
+      "id": "TIP-HYD-01",
+      "ruleId": "HYD-01",
+      "domain": "hydration",
+      "text": "Keep water nearby today if your recent pattern has felt a little light."
+    },
+    {
+      "id": "TIP-SAFE-01",
+      "ruleId": "SAFE-01",
+      "domain": "safety",
+      "text": "Take things at a comfortable pace and check in with your doctor about any changes."
+    },
+    {
+      "id": "TIP-TEEN-01",
+      "ruleId": "TEEN-01",
+      "domain": "teen",
+      "text": "Pick a movement or game you genuinely enjoy today—fun counts!"
+    }
+  ],
+  "safety": [
+    {
+      "id": "SAF-ALC-DOCTOR",
+      "ruleId": "ALC-03",
+      "text": "Your logs show frequent heavy drinking. Stopping alcohol suddenly can be dangerous for some people—please talk with a doctor or local support service first."
+    },
+    {
+      "id": "SAF-MODE-DOCTOR",
+      "ruleId": "SAFE-01",
+      "text": "Safe Mode is active: Salus keeps guidance gentle and avoids fasting, weight, or intensity goals. Always follow your doctor's advice first."
+    },
+    {
+      "id": "SAF-TOB-REDUCE",
+      "ruleId": "TOB-01",
+      "text": "Every reduction in smoking helps your heart and lungs over time, even if it is gradual."
+    }
+  ],
+  "goalSteps": [
+    { "id": "GOAL-MOVE-1", "ruleId": "ACT-06", "text": "Take a calm 5-minute walk today—every minute counts." },
+    { "id": "GOAL-MOVE-2", "ruleId": "ACT-06", "text": "Go for a relaxed 10-minute walk around your block or room." },
+    { "id": "GOAL-MOVE-3", "ruleId": "ACT-07", "text": "Try a steady 20-minute walk or light movement session." },
+    { "id": "GOAL-MOVE-4", "ruleId": "ACT-01", "text": "Move for 30 comfortable minutes at a pace that feels good." },
+
+    { "id": "GOAL-SLEEP-1", "ruleId": "SLP-07", "text": "Go to bed 15 minutes earlier tonight with a quiet wind-down." },
+    { "id": "GOAL-SLEEP-2", "ruleId": "SLP-07", "text": "Dim screens 20 minutes before bed to help your mind settle." },
+    { "id": "GOAL-SLEEP-3", "ruleId": "SLP-01", "text": "Aim for a calm, consistent 30-minute bedtime routine tonight." },
+    { "id": "GOAL-SLEEP-4", "ruleId": "SLP-01", "text": "Protect a full, unhurried night of rest tonight." },
+
+    { "id": "GOAL-MEALS-1", "ruleId": "NUT-01", "text": "Add one vegetable to one meal today." },
+    { "id": "GOAL-MEALS-2", "ruleId": "NUT-01", "text": "Pair a fruit or vegetable with a protein like dal, curd, or eggs." },
+    { "id": "GOAL-MEALS-3", "ruleId": "NUT-01", "text": "Include colorful vegetables in two meals today." },
+    { "id": "GOAL-MEALS-4", "ruleId": "NUT-01", "text": "Enjoy balanced, home-style meals with plenty of variety today." },
+
+    { "id": "GOAL-CALM-1", "ruleId": "no-claim", "text": "Pause for 2 quiet minutes today and notice your breath." },
+    { "id": "GOAL-CALM-2", "ruleId": "no-claim", "text": "Take 5 unhurried minutes away from screens today." },
+    { "id": "GOAL-CALM-3", "ruleId": "no-claim", "text": "Spend 10 quiet minutes doing something slow you enjoy." },
+    { "id": "GOAL-CALM-4", "ruleId": "no-claim", "text": "Give yourself 15 peaceful minutes of rest today." },
+
+    { "id": "GOAL-HABIT-1", "ruleId": "TOB-01", "text": "Aim for one fewer cigarette or drink than yesterday." },
+    { "id": "GOAL-HABIT-2", "ruleId": "TOB-01", "text": "Delay your first urge by 15 minutes with a glass of water." },
+    { "id": "GOAL-HABIT-3", "ruleId": "ALC-03", "text": "Swap one drink today for a non-alcoholic alternative." },
+    { "id": "GOAL-HABIT-4", "ruleId": "TOB-01", "text": "Keep a smoke-free or drink-free window for part of the day." }
+  ],
+  "goalReactions": [
+    { "id": "REACT-DONE", "ruleId": "ACT-07", "text": "Nice and steady—every small step you take adds up." },
+    { "id": "REACT-HALF", "ruleId": "ACT-06", "text": "Half a step still counts. You showed up for yourself today." },
+    { "id": "REACT-MISSED", "ruleId": "no-claim", "text": "Rest days are part of life. Tomorrow is always a fresh page." },
+    { "id": "REACT-LIGHTER", "ruleId": "ACT-07", "text": "Want a lighter step for now? You can switch down anytime." },
+    { "id": "REACT-PAUSED", "ruleId": "no-claim", "text": "Goal paused with zero penalty—resume whenever you wish." },
+    { "id": "REACT-SAFE-APPROVED", "ruleId": "SAFE-01", "text": "Keep steps light and only do what your doctor has approved." },
+    { "id": "REACT-ALC-DOCTOR", "ruleId": "ALC-03", "text": "Because heavy daily drinking or withdrawal signs were noted, please talk with a doctor before starting a cutting-down goal." }
+  ],
+  "characterTapLines": [
+    { "id": "TAP-01", "ruleId": "no-claim", "text": "Taking it one calm step at a time." },
+    { "id": "TAP-02", "ruleId": "no-claim", "text": "Glad you checked in with me today." },
+    { "id": "TAP-03", "ruleId": "no-claim", "text": "No rush, no score—just noticing." },
+    { "id": "TAP-04", "ruleId": "no-claim", "text": "I am right here with you." },
+    { "id": "TAP-05", "ruleId": "no-claim", "text": "Even a quiet pause counts as care." },
+    { "id": "TAP-06", "ruleId": "no-claim", "text": "How is your energy feeling right now?" },
+    { "id": "TAP-07", "ruleId": "no-claim", "text": "Small steps today are plenty." },
+    { "id": "TAP-08", "ruleId": "no-claim", "text": "Breathe in slowly—there is no timer here." },
+    { "id": "TAP-09", "ruleId": "no-claim", "text": "Every day is a fresh page." },
+    { "id": "TAP-10", "ruleId": "no-claim", "text": "Rest is part of the rhythm too." },
+    { "id": "TAP-11", "ruleId": "no-claim", "text": "You do not have to be perfect to care for yourself." },
+    { "id": "TAP-12", "ruleId": "no-claim", "text": "I mirror your patterns gently, never to judge." },
+    { "id": "TAP-13", "ruleId": "no-claim", "text": "A sip of water or a short stretch is always welcome." },
+    { "id": "TAP-14", "ruleId": "no-claim", "text": "Thank you for showing up for yourself." },
+    { "id": "TAP-15", "ruleId": "no-claim", "text": "Steady and kind wins the long game." },
+    { "id": "TAP-16", "ruleId": "no-claim", "text": "Whatever today brings, we take it calmly." }
+  ],
+  "achievementToasts": [
+    { "id": "ACH-UNLOCK-CALM", "ruleId": "no-claim", "text": "A quiet milestone—unlocked at your own pace." },
+    { "id": "ACH-UNLOCK-CARE", "ruleId": "ACT-07", "text": "Another gentle moment added to your journey." }
+  ]
+}
