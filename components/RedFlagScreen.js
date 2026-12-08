@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, Modal, Linking, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import Card from './Card';
 import Button from './Button';
 import { useThemeColors, SPACING, TYPOGRAPHY } from '../theme/theme';

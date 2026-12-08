@@ -6,6 +6,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
+  Text,
   Animated,
   AccessibilityInfo,
   useColorScheme,
@@ -13,13 +14,11 @@ import {
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
-import {
-  useFonts,
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter';
+import { useFonts } from 'expo-font';
+import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
+import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
+import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 
 import OnboardingScreen from './screens/OnboardingScreen';
 import CharacterBuilderScreen from './screens/CharacterBuilderScreen';
@@ -31,6 +30,8 @@ import LogTodayScreen from './screens/LogTodayScreen';
 import PixelTabBar from './components/PixelTabBar';
 import QuoteSplashOverlay from './components/QuoteSplashOverlay';
 import AchievementToast from './components/AchievementToast';
+import StartupErrorBoundary, { StartupErrorScreen } from './components/StartupErrorBoundary';
+import { verifyStartupData } from './utils/dataCheck';
 
 import messagesData from './data/messages.json';
 import achievementsCatalog from './data/achievements.json';
@@ -58,22 +59,21 @@ import {
 } from './storage/sqliteDb';
 import { APPEARANCE_DEBUG_PRESETS } from './characters/characterState';
 
-SplashScreen.preventAutoHideAsync();
-
 function pickRandomGreeting() {
   const list = messagesData.greetings || ['Nice to meet you again.'];
   return list[Math.floor(Math.random() * list.length)];
 }
 
-export default function App() {
+function MainApp() {
   const colorScheme = useColorScheme();
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,
     Inter_700Bold,
   });
 
+  const [startupError, setStartupError] = useState(null);
   const [profile, setProfile] = useState(null);
   const [storageChecked, setStorageChecked] = useState(false);
   const [activeTab, setActiveTab] = useState('domi');
@@ -161,12 +161,31 @@ export default function App() {
   useEffect(() => {
     async function init() {
       try {
-        const savedProfile = await loadProfile();
+        await SplashScreen.preventAutoHideAsync().catch(() => {});
+        try {
+          verifyStartupData();
+        } catch (dataErr) {
+          setStartupError(dataErr instanceof Error ? dataErr : new Error(String(dataErr)));
+          return;
+        }
+
+        let savedProfile = null;
+        try {
+          savedProfile = await loadProfile();
+        } catch (dbErr) {
+          setStartupError(new Error(`Database failed: ${dbErr?.message || String(dbErr)}`));
+          return;
+        }
+
         setProfile(savedProfile);
         if (savedProfile) {
-          await recordAppEvent('onboarding_done');
-          await refreshFromSqlite(savedProfile, false, false);
-          setTimeout(() => setActiveAnimation('idle'), 2200);
+          try {
+            await recordAppEvent('onboarding_done');
+            await refreshFromSqlite(savedProfile, false, false);
+            setTimeout(() => setActiveAnimation('idle'), 2200);
+          } catch (dbErr) {
+            setStartupError(new Error(`Database failed: ${dbErr?.message || String(dbErr)}`));
+          }
         }
       } finally {
         setStorageChecked(true);
@@ -176,8 +195,8 @@ export default function App() {
   }, [refreshFromSqlite]);
 
   useEffect(() => {
-    if (fontsLoaded && storageChecked) {
-      SplashScreen.hideAsync();
+    if ((fontsLoaded || fontError) && (storageChecked || startupError)) {
+      SplashScreen.hideAsync().catch(() => {});
       AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
         if (reduced) {
           fadeOpacity.setValue(1);
@@ -190,7 +209,15 @@ export default function App() {
         }
       });
     }
-  }, [fontsLoaded, storageChecked, fadeOpacity]);
+  }, [fontsLoaded, fontError, storageChecked, startupError, fadeOpacity]);
+
+  if (fontError) {
+    return <StartupErrorScreen error={new Error(`Fonts failed: ${fontError?.message || String(fontError)}`)} />;
+  }
+
+  if (startupError) {
+    return <StartupErrorScreen error={startupError} />;
+  }
 
   if (!fontsLoaded || !storageChecked) {
     const splashQuote = pickQuote('welcome');
@@ -422,6 +449,14 @@ export default function App() {
         />
       ) : null}
     </Animated.View>
+  );
+}
+
+export default function App() {
+  return (
+    <StartupErrorBoundary>
+      <MainApp />
+    </StartupErrorBoundary>
   );
 }
 

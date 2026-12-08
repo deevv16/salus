@@ -1,8 +1,13 @@
+import './startup/installHandler';
 import { registerRootComponent } from 'expo';
 
-import App from './App';
+// Flip to true to run the standalone native-module boot check instead of the app.
+const BOOT_CHECK = false;
 
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
-registerRootComponent(App);
+if (BOOT_CHECK) {
+  const BootCheck = require('./debug/BootCheck').default;
+  registerRootComponent(BootCheck);
+} else {
+  const App = require('./App').default;
+  registerRootComponent(App);
+}

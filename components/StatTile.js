@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useThemeColors, SPACING, TYPOGRAPHY, RADII, CARD_SHADOW } from '../theme/theme';
 
 export default function StatTile({ value, label, trend = 'steady' }) {

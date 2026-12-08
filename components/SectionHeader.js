@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useThemeColors, SPACING, TYPOGRAPHY, MIN_TAP_SIZE } from '../theme/theme';
 import { triggerLightHaptic } from '../utils/haptics';
 

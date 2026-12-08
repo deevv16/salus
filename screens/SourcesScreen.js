@@ -4,7 +4,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Linking, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import Card from '../components/Card';
 import rulesData from '../data/rules.json';
 import designData from '../data/design.json';

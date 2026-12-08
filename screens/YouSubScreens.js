@@ -13,7 +13,7 @@ import {
   Alert,
   StyleSheet,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import FormField from '../components/FormField';
