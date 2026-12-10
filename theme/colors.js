@@ -48,6 +48,12 @@ export const DARK_COLORS = {
   shadow: '#000000',
 };
 
+// Single constant for QuoteLoadingScreen & pre-load background (light/dark match app.json splash)
+export const LOADING_BG = {
+  light: '#FFFFFF',
+  dark: DARK_COLORS.background,
+};
+
 export function useThemeColors() {
   const scheme = useColorScheme();
   return scheme === 'dark' ? DARK_COLORS : LIGHT_COLORS;

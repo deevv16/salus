@@ -49,7 +49,7 @@ const GOAL_CHIPS = [
   { area: 'habit', label: 'Cut down a habit', adultOnly: true },
 ];
 
-export default function GoalScreen({
+function GoalScreen({
   profile,
   characterState,
   recentEntries,
@@ -496,3 +496,5 @@ const styles = StyleSheet.create({
     marginTop: SPACING.xs,
   },
 });
+
+export default React.memo(GoalScreen);

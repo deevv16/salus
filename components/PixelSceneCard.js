@@ -26,6 +26,7 @@ export default function PixelSceneCard({
   activeAnimation,
   characterLine,
   onEditCharacter,
+  paused = false,
 }) {
   const colors = useThemeColors();
   const [tapAnim, setTapAnim] = useState(null);
@@ -34,9 +35,10 @@ export default function PixelSceneCard({
   const charScale = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
+    if (paused) return undefined;
     let loopAnim = null;
     AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
-      if (reduced) return;
+      if (reduced || paused) return;
       loopAnim = Animated.loop(
         Animated.sequence([
           Animated.timing(cloudDrift, { toValue: 10, duration: 3800, useNativeDriver: true }),
@@ -48,7 +50,7 @@ export default function PixelSceneCard({
     return () => {
       if (loopAnim) loopAnim.stop();
     };
-  }, [cloudDrift]);
+  }, [cloudDrift, paused]);
 
   const handlePress = () => {
     triggerLightHaptic();
@@ -142,6 +144,7 @@ export default function PixelSceneCard({
               customization={customization}
               animation={shownAnim}
               pixelSize={4.2}
+              paused={paused}
             />
           </Animated.View>
         </Pressable>

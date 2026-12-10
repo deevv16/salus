@@ -33,7 +33,7 @@ function formatFriendlyDate(dateKey) {
   });
 }
 
-export default function DomiScreen({
+function DomiScreen({
   profile,
   allLogs,
   goalLogs,
@@ -51,6 +51,7 @@ export default function DomiScreen({
   onOpenCharacterBuilder,
   onChangeDebugAppearance,
   onDebugOverride,
+  paused = false,
 }) {
   const colors = useThemeColors();
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -123,6 +124,7 @@ export default function DomiScreen({
           customization={profile.customization}
           activeAnimation={activeAnimation}
           characterLine={heroLine}
+          paused={paused}
           onEditCharacter={onOpenCharacterBuilder}
         />
 
@@ -240,3 +242,5 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
   },
 });
+
+export default React.memo(DomiScreen);

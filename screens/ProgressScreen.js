@@ -20,7 +20,7 @@ import { evaluateProgress } from '../engine/progressEngine';
 import { getTodayDateKey, saveGoalDraft } from '../storage/sqliteDb';
 import { useThemeColors, SPACING, TYPOGRAPHY } from '../theme/theme';
 
-export default function ProgressScreen({ profile, allLogs, onDraftSaved }) {
+function ProgressScreen({ profile, allLogs, onDraftSaved }) {
   const colors = useThemeColors();
   const [redFlagResult, setRedFlagResult] = useState(null);
 
@@ -111,3 +111,5 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.lg,
   },
 });
+
+export default React.memo(ProgressScreen);

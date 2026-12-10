@@ -3,12 +3,12 @@
 // evaluates achievements idempotently on every open/save/goal tap, shows quiet toast,
 // and wires Domi, Progress, Goal, You, CharacterBuilder, and LogTodayScreen.
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
-  Text,
   Animated,
   AccessibilityInfo,
+  InteractionManager,
   useColorScheme,
   StyleSheet,
 } from 'react-native';
@@ -28,17 +28,21 @@ import GoalScreen from './screens/GoalScreen';
 import YouScreen from './screens/YouScreen';
 import LogTodayScreen from './screens/LogTodayScreen';
 import PixelTabBar from './components/PixelTabBar';
-import QuoteSplashOverlay from './components/QuoteSplashOverlay';
+import TabTransition from './components/TabTransition';
+import QuoteLoadingScreen from './components/QuoteLoadingScreen';
 import AchievementToast from './components/AchievementToast';
 import StartupErrorBoundary, { StartupErrorScreen } from './components/StartupErrorBoundary';
 import { verifyStartupData } from './utils/dataCheck';
+import { LOADING_BG } from './theme/theme';
 
 import messagesData from './data/messages.json';
+import quotesData from './data/quotes.json';
 import achievementsCatalog from './data/achievements.json';
 import { evaluate } from './engine/evaluator';
 import { computeAppearanceTags, NEUTRAL_TAGS } from './engine/appearance';
 import { evaluateAchievements } from './engine/achievements';
-import { pickQuote } from './engine/quotesEngine';
+import { pickWelcomeQuote } from './engine/quotesEngine';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getTodayDateKey,
   loadProfile,
@@ -77,9 +81,11 @@ function MainApp() {
   const [profile, setProfile] = useState(null);
   const [storageChecked, setStorageChecked] = useState(false);
   const [activeTab, setActiveTab] = useState('domi');
+  const [visitedTabs, setVisitedTabs] = useState({ domi: true });
   const [isEditingLog, setIsEditingLog] = useState(false);
   const [isBuildingCharacter, setIsBuildingCharacter] = useState(false);
-  const [welcomeQuote, setWelcomeQuote] = useState(() => pickQuote('welcome'));
+  const [showQuoteLoading, setShowQuoteLoading] = useState(true);
+  const [welcomeQuote, setWelcomeQuote] = useState(() => pickWelcomeQuote());
 
   const [selectedDate, setSelectedDate] = useState(getTodayDateKey());
   const [allLogs, setAllLogs] = useState({});
@@ -100,6 +106,8 @@ function MainApp() {
   const [activeAnimation, setActiveAnimation] = useState('greeting');
 
   const fadeOpacity = useRef(new Animated.Value(0)).current;
+  const dirtyRef = useRef(false);
+  const tabPressStartRef = useRef(null);
 
   const refreshFromSqlite = useCallback(async (userProfile, useInsightAsHero = false, triggerCelebrate = true) => {
     const [all, recent28, sched, draftRows, goalRows, goalLogRows, earned, events, seen] =
@@ -158,6 +166,124 @@ function MainApp() {
     }
   }, []);
 
+  const handleSelectTab = useCallback((nextTab) => {
+    if (__DEV__) {
+      tabPressStartRef.current = {
+        from: activeTab,
+        to: nextTab,
+        t0: typeof performance !== 'undefined' ? performance.now() : Date.now(),
+      };
+    }
+    setActiveTab(nextTab);
+    setVisitedTabs((prev) => (prev[nextTab] ? prev : { ...prev, [nextTab]: true }));
+    if (dirtyRef.current && profile) {
+      InteractionManager.runAfterInteractions(() => {
+        if (dirtyRef.current && profile) {
+          dirtyRef.current = false;
+          refreshFromSqlite(profile, false, true);
+        }
+      });
+    }
+  }, [activeTab, profile, refreshFromSqlite]);
+
+  const handleTabFirstFrame = useCallback(() => {
+    if (__DEV__ && tabPressStartRef.current) {
+      const { from, to, t0 } = tabPressStartRef.current;
+      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      console.log(`[TabTiming] ${from} -> ${to}: ${(now - t0).toFixed(1)} ms`);
+      tabPressStartRef.current = null;
+    }
+  }, []);
+
+  const handleOpenFullEditor = useCallback(() => setIsEditingLog(true), []);
+  const handleDraftSaved = useCallback(() => {
+    dirtyRef.current = true;
+    if (profile) refreshFromSqlite(profile, false, false);
+  }, [profile, refreshFromSqlite]);
+
+  const handleGoalsChanged = useCallback(async () => {
+    dirtyRef.current = true;
+    await recordAppEvent('goal_started');
+    if (profile) await refreshFromSqlite(profile, false, true);
+  }, [profile, refreshFromSqlite]);
+
+  const handleOpenedSources = useCallback(async () => {
+    await recordAppEvent('opened_sources');
+    if (profile) await refreshFromSqlite(profile, false, true);
+  }, [profile, refreshFromSqlite]);
+
+  const handleProfileUpdated = useCallback((updated) => {
+    setProfile(updated);
+    refreshFromSqlite(updated, false, false);
+  }, [refreshFromSqlite]);
+
+  const handleEntriesChanged = useCallback(() => {
+    dirtyRef.current = true;
+    if (profile) refreshFromSqlite(profile, true, true);
+  }, [profile, refreshFromSqlite]);
+
+  const handleAllDataDeleted = useCallback(() => {
+    setProfile(null);
+    setAllLogs({});
+    setGoals([]);
+    setGoalLogs([]);
+    setDrafts([]);
+    setEarnedMap({});
+    setAppearance(NEUTRAL_TAGS);
+    setHeroLine(pickRandomGreeting());
+    setActiveTab('domi');
+    setVisitedTabs({ domi: true });
+  }, []);
+
+  const handleDebugOverride = useCallback((variantKey) => {
+    const preset = APPEARANCE_DEBUG_PRESETS[variantKey];
+    if (preset) setAppearance(preset);
+  }, []);
+
+  const handleOpenCharacterBuilder = useCallback(async () => {
+    setIsBuildingCharacter(true);
+    const unlockedIds = achievementsCatalog
+      .filter((a) => Boolean(earnedMap[a.id]))
+      .flatMap((a) => a.unlocks || []);
+    if (unlockedIds.length > 0) {
+      const nextSeen = await markUnlocksSeen(unlockedIds);
+      setSeenUnlocks(nextSeen);
+    }
+  }, [earnedMap]);
+
+  const handleConfirmParsedEntry = useCallback(async (parsed) => {
+    const existing = allLogs[selectedDate] || {};
+    const merged = {
+      ...existing,
+      sleepHours: parsed.sleepHours ?? existing.sleepHours ?? 7,
+      waterGlasses: parsed.waterGlasses ?? existing.waterGlasses ?? 6,
+      meals: { ...(existing.meals || {}), ...(parsed.meals || {}) },
+      activityLevel: parsed.activityLevel ?? existing.activityLevel ?? 'none',
+      activityMinutes: parsed.activityMinutes ?? existing.activityMinutes ?? 0,
+      strengthTraining: parsed.strengthTraining || existing.strengthTraining || false,
+      steps: parsed.steps ?? existing.steps ?? null,
+      mood: parsed.mood ?? existing.mood ?? 'okay',
+      standardDrinks: parsed.standardDrinks ?? existing.standardDrinks ?? 0,
+      cigarettes: parsed.cigarettes ?? existing.cigarettes ?? 0,
+    };
+
+    dirtyRef.current = true;
+    await saveDailyEntry(selectedDate, merged);
+    await refreshFromSqlite(profile, true, true);
+
+    let reactAnim = 'eat';
+    if (parsed.activityLevel && parsed.activityLevel !== 'none') reactAnim = 'workout';
+    else if (parsed.sleepHours !== null && parsed.sleepHours !== undefined) reactAnim = 'sleep';
+    else if (parsed.waterGlasses) reactAnim = 'drink';
+
+    setActiveAnimation(reactAnim);
+    setTimeout(() => setActiveAnimation('idle'), 2600);
+  }, [allLogs, selectedDate, profile, refreshFromSqlite]);
+
+  const stableCharacterState = useMemo(() => evalResult.characterState, [evalResult]);
+  const stableOneTip = useMemo(() => evalResult.oneTip, [evalResult]);
+  const stableSafetyNotes = useMemo(() => evalResult.safetyNotes, [evalResult]);
+
   useEffect(() => {
     async function init() {
       try {
@@ -167,6 +293,17 @@ function MainApp() {
         } catch (dataErr) {
           setStartupError(dataErr instanceof Error ? dataErr : new Error(String(dataErr)));
           return;
+        }
+
+        try {
+          const prevQuoteId = await AsyncStorage.getItem('last_welcome_quote_id');
+          const nextQuote = pickWelcomeQuote(quotesData?.quotes, prevQuoteId);
+          setWelcomeQuote(nextQuote);
+          if (nextQuote?.id) {
+            await AsyncStorage.setItem('last_welcome_quote_id', nextQuote.id);
+          }
+        } catch {
+          // Non-fatal: keep initial welcome quote
         }
 
         let savedProfile = null;
@@ -219,27 +356,35 @@ function MainApp() {
     return <StartupErrorScreen error={startupError} />;
   }
 
-  if (!fontsLoaded || !storageChecked) {
-    const splashQuote = pickQuote('welcome');
+  if (!fontsLoaded) {
     return (
       <View
         style={{
           flex: 1,
-          backgroundColor: '#F7F9F7',
-          alignItems: 'center',
-          justifyContent: 'center',
-          paddingHorizontal: 32,
+          backgroundColor: colorScheme === 'dark' ? LOADING_BG.dark : LOADING_BG.light,
         }}
-      >
-        <Text style={{ fontSize: 22, fontWeight: '700', color: '#2E7D4B', marginBottom: 12 }}>
-          Salus
-        </Text>
-        {splashQuote ? (
-          <Text style={{ fontSize: 15, color: '#4F5E54', textAlign: 'center', lineHeight: 22 }}>
-            “{splashQuote.text}” — {splashQuote.author}
-          </Text>
-        ) : null}
-      </View>
+      />
+    );
+  }
+
+  if (showQuoteLoading) {
+    return (
+      <QuoteLoadingScreen
+        quote={welcomeQuote}
+        isReady={fontsLoaded && storageChecked}
+        onFinish={() => setShowQuoteLoading(false)}
+      />
+    );
+  }
+
+  if (!storageChecked) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colorScheme === 'dark' ? LOADING_BG.dark : LOADING_BG.light,
+        }}
+      />
     );
   }
 
@@ -263,14 +408,6 @@ function MainApp() {
       </Animated.View>
     );
   }
-
-  const openCharacterBuilder = async () => {
-    setIsBuildingCharacter(true);
-    if (unlockedItemIds.length > 0) {
-      const nextSeen = await markUnlocksSeen(unlockedItemIds);
-      setSeenUnlocks(nextSeen);
-    }
-  };
 
   if (!profile.characterPicked || isBuildingCharacter) {
     return (
@@ -318,136 +455,100 @@ function MainApp() {
     );
   }
 
-  const handleConfirmParsedEntry = async (parsed) => {
-    const existing = allLogs[selectedDate] || {};
-    const merged = {
-      ...existing,
-      sleepHours: parsed.sleepHours ?? existing.sleepHours ?? 7,
-      waterGlasses: parsed.waterGlasses ?? existing.waterGlasses ?? 6,
-      meals: { ...(existing.meals || {}), ...(parsed.meals || {}) },
-      activityLevel: parsed.activityLevel ?? existing.activityLevel ?? 'none',
-      activityMinutes: parsed.activityMinutes ?? existing.activityMinutes ?? 0,
-      strengthTraining: parsed.strengthTraining || existing.strengthTraining || false,
-      steps: parsed.steps ?? existing.steps ?? null,
-      mood: parsed.mood ?? existing.mood ?? 'okay',
-      standardDrinks: parsed.standardDrinks ?? existing.standardDrinks ?? 0,
-      cigarettes: parsed.cigarettes ?? existing.cigarettes ?? 0,
-    };
-
-    await saveDailyEntry(selectedDate, merged);
-    await refreshFromSqlite(profile, true, true);
-
-    let reactAnim = 'eat';
-    if (parsed.activityLevel && parsed.activityLevel !== 'none') reactAnim = 'workout';
-    else if (parsed.sleepHours !== null && parsed.sleepHours !== undefined) reactAnim = 'sleep';
-    else if (parsed.waterGlasses) reactAnim = 'drink';
-
-    setActiveAnimation(reactAnim);
-    setTimeout(() => setActiveAnimation('idle'), 2600);
+  const renderTabSlot = (key, node) => {
+    if (!visitedTabs[key]) return null;
+    const isActive = activeTab === key;
+    return (
+      <View
+        key={key}
+        pointerEvents={isActive ? 'auto' : 'none'}
+        style={[
+          StyleSheet.absoluteFill,
+          !isActive && styles.inactiveTab,
+        ]}
+      >
+        <TabTransition active={isActive} onFirstFrame={isActive ? handleTabFirstFrame : undefined}>
+          {node}
+        </TabTransition>
+      </View>
+    );
   };
 
-  const handleDebugOverride = (variantKey) => {
-    const preset = APPEARANCE_DEBUG_PRESETS[variantKey];
-    if (preset) setAppearance(preset);
-  };
+  const renderTabs = () => (
+    <>
+      {renderTabSlot(
+        'domi',
+        <DomiScreen
+          profile={profile}
+          allLogs={allLogs}
+          goalLogs={goalLogs}
+          earnedMap={earnedMap}
+          selectedDate={selectedDate}
+          onSelectDate={setSelectedDate}
+          appearance={appearance}
+          characterState={stableCharacterState}
+          activeAnimation={activeAnimation}
+          heroLine={heroLine}
+          oneTip={stableOneTip}
+          safetyNotes={stableSafetyNotes}
+          onConfirmParsedEntry={handleConfirmParsedEntry}
+          onOpenFullEditor={handleOpenFullEditor}
+          onOpenCharacterBuilder={handleOpenCharacterBuilder}
+          onChangeDebugAppearance={setAppearance}
+          onDebugOverride={handleDebugOverride}
+          paused={activeTab !== 'domi'}
+        />
+      )}
 
-  const renderTab = () => {
-    if (activeTab === 'progress') {
-      return (
+      {renderTabSlot(
+        'progress',
         <ProgressScreen
           profile={profile}
           allLogs={allLogs}
-          onDraftSaved={() => refreshFromSqlite(profile, false, false)}
+          onDraftSaved={handleDraftSaved}
         />
-      );
-    }
-    if (activeTab === 'goal') {
-      return (
+      )}
+
+      {renderTabSlot(
+        'goal',
         <GoalScreen
           profile={profile}
-          characterState={evalResult.characterState}
+          characterState={stableCharacterState}
           recentEntries={recentEntries}
           schedule={schedule}
           drafts={drafts}
           goals={goals}
           goalLogs={goalLogs}
-          onGoalsChanged={async () => {
-            await recordAppEvent('goal_started');
-            await refreshFromSqlite(profile, false, true);
-          }}
+          onGoalsChanged={handleGoalsChanged}
         />
-      );
-    }
-    if (activeTab === 'you') {
-      return (
+      )}
+
+      {renderTabSlot(
+        'you',
         <YouScreen
           profile={profile}
           appearance={appearance}
-          characterState={evalResult.characterState}
+          characterState={stableCharacterState}
           allLogs={allLogs}
           goalLogs={goalLogs}
           earnedMap={earnedMap}
           schedule={schedule}
-          onOpenCharacterBuilder={openCharacterBuilder}
-          onOpenedSources={async () => {
-            await recordAppEvent('opened_sources');
-            await refreshFromSqlite(profile, false, true);
-          }}
-          onProfileUpdated={(updated) => {
-            setProfile(updated);
-            refreshFromSqlite(updated, false, false);
-          }}
-          onEntriesChanged={() => refreshFromSqlite(profile, true, true)}
-          onAllDataDeleted={() => {
-            setProfile(null);
-            setAllLogs({});
-            setGoals([]);
-            setGoalLogs([]);
-            setDrafts([]);
-            setEarnedMap({});
-            setAppearance(NEUTRAL_TAGS);
-            setHeroLine(pickRandomGreeting());
-            setActiveTab('domi');
-          }}
+          onOpenCharacterBuilder={handleOpenCharacterBuilder}
+          onOpenedSources={handleOpenedSources}
+          onProfileUpdated={handleProfileUpdated}
+          onEntriesChanged={handleEntriesChanged}
+          onAllDataDeleted={handleAllDataDeleted}
         />
-      );
-    }
-
-    return (
-      <DomiScreen
-        profile={profile}
-        allLogs={allLogs}
-        goalLogs={goalLogs}
-        earnedMap={earnedMap}
-        selectedDate={selectedDate}
-        onSelectDate={setSelectedDate}
-        appearance={appearance}
-        characterState={evalResult.characterState}
-        activeAnimation={activeAnimation}
-        heroLine={heroLine}
-        oneTip={evalResult.oneTip}
-        safetyNotes={evalResult.safetyNotes}
-        onConfirmParsedEntry={handleConfirmParsedEntry}
-        onOpenFullEditor={() => setIsEditingLog(true)}
-        onOpenCharacterBuilder={openCharacterBuilder}
-        onChangeDebugAppearance={setAppearance}
-        onDebugOverride={handleDebugOverride}
-      />
-    );
-  };
+      )}
+    </>
+  );
 
   return (
     <Animated.View style={[styles.container, { opacity: fadeOpacity }]}>
       <StatusBar style={statusBarStyle} />
-      <View style={styles.content}>{renderTab()}</View>
-      <PixelTabBar activeTab={activeTab} onSelectTab={setActiveTab} />
+      <View style={styles.content}>{renderTabs()}</View>
+      <PixelTabBar activeTab={activeTab} onSelectTab={handleSelectTab} />
       <AchievementToast achievement={toastAch} onDismiss={() => setToastAch(null)} />
-      {welcomeQuote ? (
-        <QuoteSplashOverlay
-          quote={welcomeQuote}
-          onDismiss={() => setWelcomeQuote(null)}
-        />
-      ) : null}
     </Animated.View>
   );
 }
@@ -462,5 +563,6 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  content: { flex: 1 },
+  content: { flex: 1, overflow: 'hidden' },
+  inactiveTab: { opacity: 0, display: 'none' },
 });

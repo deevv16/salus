@@ -23,6 +23,7 @@ const {
 } = require('../engine/goalPlanner');
 const { checkRedFlags } = require('../engine/redFlagCheck');
 const { parseLogText, calcStandardDrinks } = require('../engine/parser');
+const { pickWelcomeQuote } = require('../engine/quotesEngine');
 
 let passed = 0;
 
@@ -604,4 +605,36 @@ runCase('50. Q2 safety under-13 birthdate blocked on edit', () => {
   assert.strictEqual(res.profile.birthdate, '1995-05-10');
 });
 
-console.log(`\n${passed}/50 persona tests passed.`);
+// 51. Welcome quote selector: only picks 'welcome' tone and prefers verified attribution
+runCase('51. Welcome quote only picks welcome tone & prefers verified', () => {
+  const mixed = [
+    { id: 'Q-POS', tone: 'positive', text: 'Pos', author: 'A', attribution_verified: true },
+    { id: 'Q-W1', tone: 'welcome', text: 'Unverified', author: 'B', attribution_verified: false },
+    { id: 'Q-W2', tone: 'welcome', text: 'Verified', author: 'C', attribution_verified: true },
+  ];
+  const picked = pickWelcomeQuote(mixed, null, () => 0);
+  assert.strictEqual(picked.id, 'Q-W2');
+  assert.strictEqual(picked.tone, 'welcome');
+
+  const noWelcome = [{ id: 'Q-G', tone: 'gentle', text: 'Gentle', author: 'D' }];
+  assert.strictEqual(pickWelcomeQuote(noWelcome), null);
+});
+
+// 52. Welcome quote selector: never crashes when quotes.json is empty
+runCase('52. Welcome quote handles empty quotes list safely', () => {
+  assert.strictEqual(pickWelcomeQuote([]), null);
+  assert.strictEqual(pickWelcomeQuote(null), null);
+});
+
+// 53. Welcome quote selector: never picks the same quote twice in a row
+runCase('53. Welcome quote avoids repeating lastQuoteId', () => {
+  const two = [
+    { id: 'W1', tone: 'welcome', text: 'One', author: 'A', attribution_verified: false },
+    { id: 'W2', tone: 'welcome', text: 'Two', author: 'B', attribution_verified: false },
+  ];
+  const first = pickWelcomeQuote(two, null, () => 0);
+  const second = pickWelcomeQuote(two, first.id, () => 0);
+  assert.notStrictEqual(second.id, first.id);
+});
+
+console.log(`\n${passed}/53 persona tests passed.`);

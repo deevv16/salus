@@ -17,6 +17,7 @@ export default function PixelCharacter({
   customization = {},
   animation = 'idle',
   pixelSize = 4.2,
+  paused = false,
 }) {
   const [frameIndex, setFrameIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -51,12 +52,12 @@ export default function PixelCharacter({
   }, [activeAnim]);
 
   useEffect(() => {
-    if (reduceMotion) return undefined;
+    if (reduceMotion || paused) return undefined;
     const timer = setInterval(() => {
       setFrameIndex((prev) => (prev + 1) % frameCount);
     }, intervalMs);
     return () => clearInterval(timer);
-  }, [frameCount, intervalMs, reduceMotion]);
+  }, [frameCount, intervalMs, reduceMotion, paused]);
 
   const runs = getCachedCharacterRuns({
     customization,

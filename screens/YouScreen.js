@@ -34,7 +34,7 @@ import {
 import { useThemeColors, SPACING, TYPOGRAPHY, MIN_TAP_SIZE } from '../theme/theme';
 import { triggerLightHaptic } from '../utils/haptics';
 
-export default function YouScreen({
+function YouScreen({
   profile,
   appearance,
   characterState,
@@ -318,3 +318,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+
+export default React.memo(YouScreen);
