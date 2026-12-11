@@ -51,7 +51,8 @@ function tagMealFromText(mealText = '') {
   const hasProtein =
     matchedGroups.has('pulses') ||
     matchedGroups.has('eggs_fish_meat') ||
-    matchedGroups.has('milk_curd');
+    matchedGroups.has('milk_curd') ||
+    matchedGroups.has('nuts_seeds');
 
   let tag = 'average';
   if (hasHfss && !hasProduce) {
@@ -126,6 +127,8 @@ function parseLogText(rawText = '', options = {}) {
     sleepHours: null,
     waterGlasses: null,
     meals: {},
+    mealDetails: {},
+    foodGroupsCovered: [],
     mealItemsSummary: [],
     activityLevel: null,
     activityMinutes: null,
@@ -165,20 +168,20 @@ function parseLogText(rawText = '', options = {}) {
 
   // 4. Activity type, minutes, intensity
   const actMinMatch =
-    /(?:walk|walked|run|ran|jog|jogged|cycle|cycled|swim|workout|gym|yoga|play|played|exercise|exercised|strength|lift)\s*(?:for)?\s*(\d+)\s*(?:m|min|mins|minutes?)?/i.exec(text) ||
-    /(\d+)\s*(?:m|min|mins|minutes?)\s*(?:of)?\s*(?:walk|walking|run|running|jog|cycling|workout|gym|yoga|play|exercise|strength)/i.exec(text);
+    /(?:walk|walked|run|ran|jog|jogged|cycle|cycled|swim|swam|workout|gym|yoga|play|played|exercise|exercised|strength|lift)\s*(?:for)?\s*(\d+)\s*(?:m|min|mins|minutes?)?/i.exec(text) ||
+    /(\d+)\s*(?:m|min|mins|minutes?)\s*(?:of\s*)?(?:brisk\s+)?(?:walk|walking|run|running|jog|cycling|swim|swimming|workout|gym|yoga|play|exercise|strength)/i.exec(text);
 
   if (actMinMatch) {
     parsed.activityMinutes = Number(actMinMatch[1]);
   }
 
-  if (/\b(run|ran|running|hiit|intense|vigorous|sprint|football|basketball|swim)\b/i.test(lower)) {
+  if (/\b(run|ran|running|hiit|intense|vigorous|sprint|football|basketball|swim|swam)\b/i.test(lower)) {
     parsed.activityLevel = 'intense';
     parsed.activityType = 'vigorous';
   } else if (/\b(workout|gym|cycle|cycled|strength|lift|moderate|badminton|cricket|play|played)\b/i.test(lower)) {
     parsed.activityLevel = 'moderate';
     parsed.activityType = 'moderate';
-  } else if (/\b(walk|walked|walking|yoga|stretch|light)\b/i.test(lower)) {
+  } else if (/\b(walk|walked|walking|yoga|stretch|stretching|light)\b/i.test(lower)) {
     parsed.activityLevel = 'light';
     parsed.activityType = 'light';
   }
@@ -187,22 +190,75 @@ function parseLogText(rawText = '', options = {}) {
     parsed.strengthTraining = true;
   }
 
-  // 5. Meals (detect meal slot or general meal)
-  const mealSlots = ['breakfast', 'lunch', 'dinner'];
-  let detectedSlot = null;
-  for (const slot of mealSlots) {
-    if (lower.includes(slot)) {
-      detectedSlot = slot;
-      break;
+  // 5. Meals (supports multiple slots in one message: breakfast, lunch, snack, dinner)
+  const slotRegex = /\b(breakfast|lunch|snacks?|dinner)\b/gi;
+  const slotMatches = [];
+  let sm;
+  while ((sm = slotRegex.exec(text)) !== null) {
+    const rawSlot = sm[1].toLowerCase();
+    slotMatches.push({
+      slot: rawSlot.startsWith('snack') ? 'snack' : rawSlot,
+      index: sm.index,
+    });
+  }
+
+  const allItems = [];
+  const allGroups = new Set();
+
+  if (slotMatches.length === 1) {
+    const slot = slotMatches[0].slot;
+    const tagged = tagMealFromText(text);
+    if (tagged.items.length > 0) {
+      parsed.meals[slot] = tagged.tag;
+      parsed.mealDetails[slot] = {
+        tag: tagged.tag,
+        items: tagged.items,
+        groups: tagged.groups,
+      };
+      parsed.mealSlotLabel = slot;
+      tagged.items.forEach((it) => {
+        if (!allItems.includes(it)) allItems.push(it);
+      });
+      tagged.groups.forEach((g) => allGroups.add(g));
+    }
+  } else if (slotMatches.length > 1) {
+    for (let i = 0; i < slotMatches.length; i += 1) {
+      const start = i === 0 ? 0 : slotMatches[i].index;
+      const end = i + 1 < slotMatches.length ? slotMatches[i + 1].index : text.length;
+      const segment = text.slice(start, end);
+      const tagged = tagMealFromText(segment);
+      if (tagged.items.length > 0) {
+        const slot = slotMatches[i].slot;
+        parsed.meals[slot] = tagged.tag;
+        parsed.mealDetails[slot] = {
+          tag: tagged.tag,
+          items: tagged.items,
+          groups: tagged.groups,
+        };
+        if (!parsed.mealSlotLabel) parsed.mealSlotLabel = slot;
+        tagged.items.forEach((it) => {
+          if (!allItems.includes(it)) allItems.push(it);
+        });
+        tagged.groups.forEach((g) => allGroups.add(g));
+      }
+    }
+  } else {
+    const tagged = tagMealFromText(text);
+    if (tagged.items.length > 0) {
+      parsed.meals.lunch = tagged.tag;
+      parsed.mealDetails.lunch = {
+        tag: tagged.tag,
+        items: tagged.items,
+        groups: tagged.groups,
+      };
+      parsed.mealSlotLabel = 'lunch';
+      tagged.items.forEach((it) => allItems.push(it));
+      tagged.groups.forEach((g) => allGroups.add(g));
     }
   }
-  const tagged = tagMealFromText(text);
-  if (tagged.items.length > 0) {
-    const slot = detectedSlot || 'lunch';
-    parsed.meals[slot] = tagged.tag;
-    parsed.mealItemsSummary = tagged.items;
-    parsed.mealSlotLabel = slot;
-  }
+
+  parsed.mealItemsSummary = allItems;
+  parsed.foodGroupsCovered = Array.from(allGroups);
 
   // 6. Mood
   if (/\b(great|amazing|happy|energized|excited)\b/i.test(lower)) parsed.mood = 'great';
@@ -238,7 +294,12 @@ function parseLogText(rawText = '', options = {}) {
 function buildConfirmationSummary(parsed) {
   const parts = [];
   if (parsed.sleepHours !== null) parts.push(`sleep: ${parsed.sleepHours}h`);
-  if (parsed.mealItemsSummary?.length > 0) {
+  const mealEntries = Object.entries(parsed.mealDetails || {});
+  if (mealEntries.length > 0) {
+    mealEntries.forEach(([slot, detail]) => {
+      parts.push(`${slot}: ${detail.tag} (${(detail.items || []).join(', ')})`);
+    });
+  } else if (parsed.mealItemsSummary?.length > 0) {
     parts.push(`${parsed.mealSlotLabel || 'meal'} - ${parsed.mealItemsSummary.join(', ')}`);
   }
   if (parsed.activityLevel) {

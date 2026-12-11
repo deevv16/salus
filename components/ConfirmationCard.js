@@ -1,6 +1,6 @@
 // components/ConfirmationCard.js
-// Shown after parsing free-text input: lets the user confirm ("Yes") or "Edit"
-// before saving to SQLite. Also asks serving size & ABV% if alcohol was mentioned.
+// Shown after parsing free-text input: lets the user review & adjust meal tags,
+// food groups, and alcohol serving details before saving to SQLite.
 
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
@@ -16,6 +16,19 @@ const ALCOHOL_PRESETS = [
   { label: 'Spirits (45ml, 40%)', volumeMl: 45, abv: 40 },
 ];
 
+const MEAL_TAGS = ['healthy', 'average', 'junk', 'skipped'];
+
+const GROUP_LABELS = {
+  cereals_millets: 'Cereals',
+  pulses: 'Pulses',
+  vegetables: 'Vegetables',
+  fruits: 'Fruits',
+  milk_curd: 'Dairy',
+  eggs_fish_meat: 'Protein',
+  nuts_seeds: 'Nuts/Seeds',
+  oils_fats: 'Fats',
+};
+
 export default function ConfirmationCard({
   parsed,
   isTeen,
@@ -25,12 +38,28 @@ export default function ConfirmationCard({
 }) {
   const colors = useThemeColors();
   const [selectedPreset, setSelectedPreset] = useState(null);
+  const [mealTagOverrides, setMealTagOverrides] = useState({});
 
   const summary = buildConfirmationSummary(parsed);
   const needsAlcohol = !isTeen && parsed.needsAlcoholDetails;
+  const mealEntries = Object.entries(parsed.mealDetails || {});
+  const foodGroups = (parsed.foodGroupsCovered || []).map((g) => GROUP_LABELS[g] || g);
 
   const handleConfirm = () => {
-    let finalParsed = { ...parsed };
+    const mergedMeals = { ...(parsed.meals || {}), ...mealTagOverrides };
+    const mergedDetails = { ...(parsed.mealDetails || {}) };
+    for (const [slot, tag] of Object.entries(mealTagOverrides)) {
+      if (mergedDetails[slot]) {
+        mergedDetails[slot] = { ...mergedDetails[slot], tag };
+      }
+    }
+
+    let finalParsed = {
+      ...parsed,
+      meals: mergedMeals,
+      mealDetails: mergedDetails,
+    };
+
     if (needsAlcohol && selectedPreset) {
       const count = parsed.standardDrinks || 1;
       finalParsed.standardDrinks = calcStandardDrinks(
@@ -48,9 +77,60 @@ export default function ConfirmationCard({
       <Text style={[TYPOGRAPHY.caption, { color: colors.primary, marginBottom: 4 }]}>
         CONFIRM BEFORE SAVING
       </Text>
-      <Text style={[TYPOGRAPHY.callout, { color: colors.textPrimary, marginBottom: SPACING.md }]}>
+      <Text style={[TYPOGRAPHY.callout, { color: colors.textPrimary, marginBottom: SPACING.sm }]}>
         {summary}
       </Text>
+
+      {foodGroups.length > 0 ? (
+        <Text style={[TYPOGRAPHY.footnote, { color: colors.primary, marginBottom: SPACING.sm }]}>
+          Food groups: {foodGroups.join(', ')}
+        </Text>
+      ) : null}
+
+      {mealEntries.length > 0 ? (
+        <View style={styles.mealsBox}>
+          {mealEntries.map(([slot, detail]) => {
+            const currentTag = mealTagOverrides[slot] || detail.tag;
+            return (
+              <View key={slot} style={[styles.mealRow, { borderTopColor: colors.divider }]}>
+                <Text style={[TYPOGRAPHY.footnote, { color: colors.textPrimary, fontWeight: '600', marginBottom: 4 }]}>
+                  {slot.charAt(0).toUpperCase() + slot.slice(1)}: {(detail.items || []).join(', ')}
+                </Text>
+                <View style={styles.tagRow}>
+                  {MEAL_TAGS.map((tag) => {
+                    const active = currentTag === tag;
+                    return (
+                      <TouchableOpacity
+                        key={tag}
+                        style={[
+                          styles.tagChip,
+                          {
+                            backgroundColor: active ? colors.primary : colors.surface,
+                            borderColor: active ? colors.primary : colors.border,
+                          },
+                        ]}
+                        onPress={() => {
+                          triggerLightHaptic();
+                          setMealTagOverrides((prev) => ({ ...prev, [slot]: tag }));
+                        }}
+                      >
+                        <Text
+                          style={[
+                            TYPOGRAPHY.caption,
+                            { color: active ? colors.white : colors.textSecondary, fontSize: 11 },
+                          ]}
+                        >
+                          {tag.charAt(0).toUpperCase() + tag.slice(1)}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      ) : null}
 
       {needsAlcohol ? (
         <View style={styles.alcBox}>
@@ -111,6 +191,25 @@ export default function ConfirmationCard({
 const styles = StyleSheet.create({
   card: {
     marginBottom: SPACING.lg,
+  },
+  mealsBox: {
+    marginBottom: SPACING.md,
+  },
+  mealRow: {
+    paddingTop: 6,
+    marginTop: 6,
+    borderTopWidth: 1,
+  },
+  tagRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  tagChip: {
+    borderRadius: RADII.chip,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
   },
   alcBox: {
     marginBottom: SPACING.md,

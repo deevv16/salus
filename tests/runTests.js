@@ -637,4 +637,29 @@ runCase('53. Welcome quote avoids repeating lastQuoteId', () => {
   assert.notStrictEqual(second.id, first.id);
 });
 
-console.log(`\n${passed}/53 persona tests passed.`);
+// 54. Multi-slot meal parsing & food-group coverage for food chart accuracy
+runCase('54. Parser separates breakfast, lunch, snack, dinner and tracks foodGroupsCovered', () => {
+  const p = parseLogText(
+    'Breakfast: poha and milk. Lunch: roti, dal, palak sabzi. Snack: banana and almonds. Dinner: samosa.'
+  );
+  assert.strictEqual(p.meals.lunch, 'healthy');
+  assert.strictEqual(p.meals.snack, 'healthy');
+  assert.strictEqual(p.meals.dinner, 'junk');
+  assert(p.foodGroupsCovered.includes('cereals_millets'));
+  assert(p.foodGroupsCovered.includes('pulses'));
+  assert(p.foodGroupsCovered.includes('vegetables'));
+  assert(p.foodGroupsCovered.includes('fruits'));
+  assert(p.foodGroupsCovered.includes('milk_curd'));
+});
+
+// 55. Teen mode parser never records alcohol or cigarettes even in multi-meal text
+runCase('55. Teen mode parser skips alcohol & cigarettes in multi-detail prompt', () => {
+  const p = parseLogText('Breakfast: idli sambar, walked 30 min, 2 beers, 1 cigarette', {
+    isTeen: true,
+  });
+  assert.strictEqual(p.standardDrinks, null);
+  assert.strictEqual(p.cigarettes, null);
+  assert.strictEqual(p.activityMinutes, 30);
+});
+
+console.log(`\n${passed}/55 persona tests passed.`);

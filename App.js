@@ -253,11 +253,16 @@ function MainApp() {
 
   const handleConfirmParsedEntry = useCallback(async (parsed) => {
     const existing = allLogs[selectedDate] || {};
+    const mergedFoodGroups = Array.from(
+      new Set([...(existing.foodGroupsCovered || []), ...(parsed.foodGroupsCovered || [])])
+    );
     const merged = {
       ...existing,
       sleepHours: parsed.sleepHours ?? existing.sleepHours ?? 7,
       waterGlasses: parsed.waterGlasses ?? existing.waterGlasses ?? 6,
       meals: { ...(existing.meals || {}), ...(parsed.meals || {}) },
+      mealDetails: { ...(existing.mealDetails || {}), ...(parsed.mealDetails || {}) },
+      foodGroupsCovered: mergedFoodGroups,
       activityLevel: parsed.activityLevel ?? existing.activityLevel ?? 'none',
       activityMinutes: parsed.activityMinutes ?? existing.activityMinutes ?? 0,
       strengthTraining: parsed.strengthTraining || existing.strengthTraining || false,

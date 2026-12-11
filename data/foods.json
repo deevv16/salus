@@ -14,7 +14,7 @@
       "apple", "banana", "mango", "orange", "papaya", "guava", "berries", "grapes", "watermelon", "pomegranate", "fruit", "fruits", "pear"
     ],
     "milk_curd": [
-      "milk", "curd", "dahi", "yogurt", "paneer", "buttermilk", "chaas", "lassi", "cheese"
+      "milk", "curd", "dahi", "yogurt", "paneer", "buttermilk", "chaas", "lassi", "cheese", "raita"
     ],
     "eggs_fish_meat": [
       "egg", "eggs", "omelette", "fish", "chicken", "mutton", "prawn", "meat", "turkey"
@@ -54,6 +54,13 @@
     "jalebi",
     "burger",
     "pizza",
+    "momos",
+    "pakora",
+    "bhajiya",
+    "halwa",
+    "mithai",
+    "ice cream",
+    "chocolate",
     "packaged juice"
   ]
 }

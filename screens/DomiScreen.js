@@ -160,6 +160,9 @@ function DomiScreen({
         <ChatLogBar
           onSubmitText={handleChatSubmit}
           onOpenFullEditor={() => onOpenFullEditor(null)}
+          isTeen={isTeen}
+          isSafe={isSafe}
+          todayEntry={allLogs?.[selectedDate] || null}
         />
 
         {/* ONE small tip (from data/messages.json via engine) */}
