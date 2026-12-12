@@ -18,3 +18,6 @@ To replace them with custom artwork:
 1. Export crisp nearest-neighbor PNGs (`512x512` or `1024x1024`, no anti-aliasing/blur) from Piskel or Aseprite.
 2. Overwrite the matching files in `assets/` (keep `android-icon-foreground.png` centered within the inner ~66% safe zone on a transparent background).
 3. Or edit the pixel grid/palette in `scripts/generateReleaseAssets.js` and re-run `node scripts/generateReleaseAssets.js`.
+
+## App Icon
+- `assets/icon.png` and `assets/adaptive-icon-foreground.png` (and `assets/favicon.png`): original artwork created for Salus.
