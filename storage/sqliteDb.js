@@ -3,6 +3,15 @@
 // Stores the user profile (including Teen Mode & Safe Mode flags) and daily entries.
 
 import * as SQLite from 'expo-sqlite';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+function safeJsonParse(raw, fallback = null) {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
 
 let dbPromise = null;
 
@@ -121,7 +130,8 @@ export async function loadProfile() {
   const db = await getDb();
   const row = await db.getFirstAsync('SELECT json FROM profile WHERE id = 1');
   if (!row) return null;
-  const parsed = JSON.parse(row.json);
+  const parsed = safeJsonParse(row.json, null);
+  if (!parsed) return null;
   return {
     ...parsed,
     customization: { ...DEFAULT_CUSTOMIZATION, ...(parsed.customization || {}) },
@@ -166,20 +176,35 @@ export async function loadAllEntries() {
   const rows = await db.getAllAsync('SELECT date_key, json FROM daily_entries');
   const map = {};
   for (const r of rows) {
-    map[r.date_key] = JSON.parse(r.json);
+    const parsed = safeJsonParse(r.json, null);
+    if (parsed) map[r.date_key] = parsed;
   }
   return map;
 }
 
 export async function getRecentEntries(days = 7) {
-  const all = await loadAllEntries();
+  const db = await getDb();
   const today = new Date();
+  const oldest = new Date(today);
+  oldest.setDate(today.getDate() - Math.max(0, days - 1));
+  const minKey = formatDateKey(oldest);
+
+  const rows = await db.getAllAsync(
+    'SELECT date_key, json FROM daily_entries WHERE date_key >= ?',
+    [minKey]
+  );
+  const byKey = {};
+  for (const r of rows) {
+    const parsed = safeJsonParse(r.json, null);
+    if (parsed) byKey[r.date_key] = parsed;
+  }
+
   const list = [];
   for (let i = 0; i < days; i += 1) {
     const d = new Date(today);
     d.setDate(today.getDate() - i);
     const key = formatDateKey(d);
-    list.push(all[key] || null);
+    list.push(byKey[key] || null);
   }
   return list;
 }
@@ -330,12 +355,14 @@ export async function saveEarnedAchievements(ids = []) {
   if (!ids || ids.length === 0) return;
   const db = await getDb();
   const nowIso = new Date().toISOString();
-  for (const id of ids) {
-    await db.runAsync(
-      'INSERT OR IGNORE INTO achievements (id, earned_at) VALUES (?, ?)',
-      [id, nowIso]
-    );
-  }
+  await db.withTransactionAsync(async () => {
+    for (const id of ids) {
+      await db.runAsync(
+        'INSERT OR IGNORE INTO achievements (id, earned_at) VALUES (?, ?)',
+        [id, nowIso]
+      );
+    }
+  });
 }
 
 export async function recordAppEvent(eventKey) {
@@ -360,7 +387,8 @@ export async function loadSeenUnlocks() {
   const db = await getDb();
   const row = await db.getFirstAsync("SELECT value FROM app_events WHERE key = '_seen_unlocks'");
   if (!row) return [];
-  return JSON.parse(row.value);
+  const parsed = safeJsonParse(row.value, []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 export async function markUnlocksSeen(itemIds = []) {
@@ -379,4 +407,9 @@ export async function deleteAllDatabaseData() {
   await db.execAsync(
     'DELETE FROM profile; DELETE FROM daily_entries; DELETE FROM goal_drafts; DELETE FROM user_schedule; DELETE FROM goals; DELETE FROM goal_logs; DELETE FROM achievements; DELETE FROM app_events;'
   );
+  try {
+    await AsyncStorage.removeItem('last_welcome_quote_id');
+  } catch {
+    // Ignore AsyncStorage cleanup errors
+  }
 }
